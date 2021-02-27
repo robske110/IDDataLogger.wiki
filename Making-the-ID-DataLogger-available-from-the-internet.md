@@ -22,4 +22,4 @@ and obtain an HTTPS certificate from Let's Encrypt.
    (enter the full domain without `http(s)://`!)
    and an E-Mail Address.
    After entering this information your website should now be accessible using
-   `https://your.domain.tld/vwid`. Make sure to [update the baseURL in the iOS widget](ioswidget.md) if you are using it!
+   `https://your.domain.tld/vwid`. Make sure to [update the baseURL in the iOS widget](https://github.com/robske110/IDDataLogger/blob/master/docs/ioswidget.md) if you are using it!
