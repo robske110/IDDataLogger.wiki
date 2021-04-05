@@ -31,7 +31,10 @@ These two steps resolve the **overwhelming majority** of login problems. Please 
 
 ## FAQ
 * I feel uncomfortable entering the password for my Volkwagen Account and storing it in plain text on my raspberry pi or server.
+
   First off: You have every right to!
+
   I very strongly recommend to have an unique password for your volkswagen account (one that you do NOT use ANYWHERE else). This reduces risks immensely.
+
   ID DataLogger does indeed store the login information unencrypted on your raspberry pi or server. This is unfortunately the only way to do things currently, short of requiring password entry on every start.
   You yourself have to decide if you trust the security of your raspberry pi and server.
