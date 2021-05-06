@@ -20,7 +20,7 @@
 
 ### Resolving most login issues
 These two steps resolve the **overwhelming majority** of login problems. Please make sure to follow them before asking for help!
-- Check that the login information is correct and does not contain extra characters. Only in the config.json file the username and password need to be encased in quotation marks (`"`)! DO NOT encase them in docker .env files!
+- Check that the login information is correct and does not contain extra characters. Only in the config.json file the username and password need to be encased in quotation marks (`"`)! If you are using docker DO NOT encase them in the docker .env file!
 - Accept updated privacy policies from volkswagen by logging in on the official volkswagen website and navigating to the garage/info page of your car. Make sure to give consent to the necessary services.
 (This is usually the cause of `Could not find location header` and `VW API reported error while fetching car status (missing GDC consent)`)
 
