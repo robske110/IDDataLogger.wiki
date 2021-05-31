@@ -15,8 +15,8 @@ The API key is generated on first startup and displayed in the log. Additional a
 ### Query parameters
 
 | parameter | possible values | default value | description | required |
-| ---------------- | ---------- | ------- | -------------- | ------ |
-| at               | string accepted by the DateTime constructor of php. It is recommended to use `@<unixtimestamp>` where unixstimestamp is seconds since unix epoch. | `now`* | Gets the car status received at or the next one after the specified (UTC!) time. | no |
+| ---------------- | ---------- | ------- | - | -- |
+| at               | string accepted by the DateTime constructor of php. It is recommended to use `@unixtimestamp` where unixstimestamp is seconds since unix epoch. | `now`* | Gets the car status received at or the next one after the specified (UTC!) time. | no |
 | attemptRefresh** | true/false | `false` | (PLANNED, NOT IMPLEMENTED) Instructs the backend to fetch  | no |
 
 *Omit the parameter instead of sending `now` for performance reasons.
@@ -36,7 +36,7 @@ Returns a png picture of the car. This is usually the one fetched from VW, but t
 ### Query parameters
 
 | parameter | possible values | default value | description | required |
-| --------- | ------------------------------------------------------- | ----------------- | -------------- | -- |
+| --------- | ------------------------------------------------------- | ----------------- | - | -- |
 | beginTime | seconds since unix epoch (unix timestamp) as an integer | 0                 | filters all chargingSession with startTime before this timestamp | no |
 | endTime   | seconds since unix epoch (unix timestamp) as an integer | current timestamp | filters all chargingSessions with startTime after this timestamp | no |
 
