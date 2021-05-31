@@ -1,23 +1,49 @@
-IDDataLogger provides an API for easy querying of the car's status and previous charging sessions.
+IDDataLogger provides an API for integration with other systems and scripts.
+The API allows for super-simple querying of car status and previous charging sessions.
+
 **Note: This documentation is currently a work in progress**
 
 ## Authentication
 IDDataLogger requires authentication to use its endpoints.
 Authentication is archived using a simple static access key that is sent in the query parameter 'key'.
-
+E.g.: `hostname.tld/vwid/carStatus.php?key=xxx`
 
 The available endpoints are:
 ## carStatus.php
-available query params:
-- at [a string accepted by php's DateTime constructor. Use @unixtimestamp. Timezone UTC!]
-- attemptRefresh [true/false] NOT IMPLEMENTED can not be used in conjunction with at
+
+### Query parameters
+
+| parameter | possible values | default value | description | required |
+| ---------------- | ---------- | ------- | -------------- | ------ |
+| at               | string accepted by the DateTime constructor of php. It is recommended to use `@<unixtimestamp>` where unixstimestamp is seconds since unix epoch. | `now`* | Gets the car status received at or the next one after the specified (UTC!) time. | no |
+| attemptRefresh** | true/false | `false` | (PLANNED, NOT IMPLEMENTED) Instructs the backend to fetch  | no |
+
+*Omit the parameter instead of sending `now` for performance reasons.
+
+**Cannot be used in conjunction with the parameter at.
+
+### Returned data
+
 Returns JSON. Description TODO
+
 ## carPicture.php
-Gets a png picture of the car. This is usually the one fetched from VW, but technically it returns the contents of the png file from data/carPic.png at start time of the backend php process. (The png file is loaded into the database at every startup.)
+
+Returns a png picture of the car. This is usually the one fetched from VW, but technically it returns the contents of the png file from data/carPic.png at start time of the backend php process. (The png file is loaded into the database at every startup, if it does not exist it is fetched from VW.)
+
 ## chargingSessions.php
-available query params:
-- endTime [unix timestamp (number) in seconds]
-- beginTime [unix timestamp (number) in seconds]
+
+### Query parameters
+
+| parameter | possible values | default value | description | required |
+| --------- | ------------------------------------------------------- | ----------------- | -------------- | -- |
+| beginTime | seconds since unix epoch (unix timestamp) as an integer | 0                 | filters all chargingSession with startTime before this timestamp | no |
+| endTime   | seconds since unix epoch (unix timestamp) as an integer | current timestamp | filters all chargingSessions with startTime after this timestamp | no |
+
+## Returned data
+
 Returns JSON. Description TODO
+
 ## idView/carGraphData.php
-Warning: stability not guaranteed at all!
+
+This endpoint returns certain values of carStatus over a time range. Used for the Graph in IDView.
+It is not described here since it is not part of the API. Please note that the existence, return values or parameters of this endpoint might change with any IDDataLogger update.
