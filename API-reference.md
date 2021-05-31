@@ -5,10 +5,11 @@ The API allows for super-simple querying of car status and previous charging ses
 
 ## Authentication
 IDDataLogger requires authentication to use its endpoints.
-Authentication is archived using a simple static access key that is sent in the query parameter 'key'.
+Authentication is archived using a simple static access key (API key) that is sent in the query parameter 'key'.
 E.g.: `hostname.tld/vwid/carStatus.php?key=xxx`
+The API key is generated on first startup and displayed in the log. Additional api keys can be generated with `./start.sh --wizard`.
 
-The available endpoints are:
+# Available endpoints
 ## carStatus.php
 
 ### Query parameters
