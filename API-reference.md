@@ -29,7 +29,7 @@ Returns JSON. Description TODO
 
 ## carPicture.php
 
-Returns a png picture of the car. This is usually the one fetched from VW, but technically it returns the contents of the png file from data/carPic.png at start time of the backend php process. (The png file is loaded into the database at every startup, if it does not exist it is fetched from VW.)
+Returns a png picture of the car. This is usually the one fetched from VW, but technically it returns the contents the png file in data/carPic.png had at start time of the backend php process. (The png file is loaded into the database at every startup, if it does not exist it is fetched from VW.)
 
 ## chargingSessions.php
 
