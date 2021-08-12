@@ -25,25 +25,6 @@ The API key is generated on first startup and displayed in the log. Additional a
 
 ### Returned data
 
-Returns JSON. Description TODO
-
-## carPicture.php
-
-Returns a png picture of the car. This is usually the one fetched from VW, but technically it returns the contents the png file in data/carPic.png had at start time of the backend php process. (The png file is loaded into the database at every startup, if it does not exist it is fetched from VW.)
-
-## chargingSessions.php
-
-### Query parameters
-
-| parameter | possible values | default value | description | required |
-| --------- | ------------------------------------------------------- | ----------------- | - | -- |
-| beginTime | seconds since unix epoch (unix timestamp) as an integer | 0                 | filters all chargingSession with startTime before this timestamp | no |
-| endTime   | seconds since unix epoch (unix timestamp) as an integer | current timestamp | filters all chargingSessions with startTime after this timestamp | no |
-
-## Returned data
-
-Returns JSON:
-
 ```
 {
   "time":"YYYY-MM-DDTHH:MM:SS+00:00", # timestamp of data, always UTC (+00:00)
@@ -62,6 +43,23 @@ Returns JSON:
   "lastChargeStartTime":"YYYY-MM-DDTHH:MM:SS+00:00" # always UTC (+00:00)
 }
 ```
+
+## carPicture.php
+
+Returns a png picture of the car. This is usually the one fetched from VW, but technically it returns the contents the png file in data/carPic.png had at start time of the backend php process. (The png file is loaded into the database at every startup, if it does not exist it is fetched from VW.)
+
+## chargingSessions.php
+
+### Query parameters
+
+| parameter | possible values | default value | description | required |
+| --------- | ------------------------------------------------------- | ----------------- | - | -- |
+| beginTime | seconds since unix epoch (unix timestamp) as an integer | 0                 | filters all chargingSession with startTime before this timestamp | no |
+| endTime   | seconds since unix epoch (unix timestamp) as an integer | current timestamp | filters all chargingSessions with startTime after this timestamp | no |
+
+## Returned data
+
+Returns JSON. Description TODO
 
 ## idView/carGraphData.php
 
