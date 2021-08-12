@@ -1,8 +1,6 @@
 IDDataLogger provides an API for integration with other systems and scripts.
 The API allows for simple querying of car status and previous charging sessions.
 
-**Note: This documentation is currently a work in progress**
-
 ## Authentication
 IDDataLogger requires authentication to use its endpoints.
 Authentication is archived using a simple static access key (API key) that is sent in the query parameter 'key'.
@@ -25,6 +23,7 @@ The API key is generated on first startup and displayed in the log. Additional a
 
 ### Returned data
 
+JSON:
 ```
 {
   "time":"YYYY-MM-DDTHH:MM:SS+00:00", # timestamp of data, always UTC (+00:00)
@@ -59,7 +58,30 @@ Returns a png picture of the car. This is usually the one fetched from VW, but t
 
 ## Returned data
 
-Returns JSON. Description TODO
+JSON:
+```
+[
+  {
+    "id":5597, # random ID
+    "startTime":"YYYY-MM-DDTHH:MM:SS+00:00", # plug in time, always UTC (+00:00)
+    "endTime":"YYYY-MM-DDTHH:MM:SS+00:00", # plug out time, always UTC (+00:00)
+    "chargeStartTime":"YYYY-MM-DDTHH:MM:SS+00:00", # started charging (chargeState switched to charging)
+    "chargeEndTime":"YYYY-MM-DDTHH:MM:SS+00:00", # stopped charging (chargeState switched to readyForCharging)
+    "duration":15664, # secs, charge session duration (chargeStart to chargeEnd)
+    "avgChargePower":10.4, # kW
+    "maxChargePower":11, # kW
+    "minChargePower":8.5, # kW
+    "chargeEnergy":162546, # kWs
+    "rangeStart":81, # km, range remaining at startTime
+    "rangeEnd":352, # km, range remaining at endTime
+    "targetSOC":100, # 0-100 percent
+    "socStart":17, # 0-100 percent
+    "socEnd":100 # 0-100 percent
+  }
+  ,
+  ...
+]
+```
 
 ## idView/carGraphData.php
 
