@@ -1,5 +1,5 @@
 IDDataLogger provides an API for integration with other systems and scripts.
-The API allows for super-simple querying of car status and previous charging sessions.
+The API allows for simple querying of car status and previous charging sessions.
 
 **Note: This documentation is currently a work in progress**
 
@@ -42,7 +42,26 @@ Returns a png picture of the car. This is usually the one fetched from VW, but t
 
 ## Returned data
 
-Returns JSON. Description TODO
+Returns JSON:
+
+```
+{
+  "time":"YYYY-MM-DDTHH:MM:SS+00:00", # timestamp of data, always UTC (+00:00)
+  "batterySOC":"41", # 0-100 percent
+  "remainingRange":177, # km
+  "remainingChargingTime":0, # mins
+  "chargeState":"readyForCharging", # possible values: charging, chargePurposeReachedAndNotConservationCharging, readyForCharging, conservation, chargePurposeReachedAndConservation, error
+  "chargePower":"0", # kW
+  "chargeRateKMPH":"0", # km/h
+  "targetSOC":"100", # 0-100 percent
+  "plugConnectionState":"disconnected", # connected, disconnected
+  "plugLockState":"unlocked", # invalid, locked, unlocked
+  "remainClimatisationTime":0, # mins
+  "hvacState":"off", # possible values: off, heating, cooling
+  "hvacTargetTemp":"19.5", # °C
+  "lastChargeStartTime":"YYYY-MM-DDTHH:MM:SS+00:00" # always UTC (+00:00)
+}
+```
 
 ## idView/carGraphData.php
 
