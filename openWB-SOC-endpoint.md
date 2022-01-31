@@ -1,4 +1,4 @@
-This documents how to create a simple soc endpoint for use in openWB. Recently there have been issues with the native adapter in openWB and tat is this was created. Nevertheless, this is also useful if you are already running IDDataLogger and want to avoid excessive and unnecessary requests to VW by another implementation just to get the SOC.
+This documents how to create a simple soc endpoint for use in openWB. Recently the VW login slightly changed and the native adapter for openWB broke, which is why this was created. Nevertheless, this is also useful if you are already running IDDataLogger and want to avoid excessive and unnecessary requests to VW by another implementation just to get the SOC.
 
 Steps:
 
